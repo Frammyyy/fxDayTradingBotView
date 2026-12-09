@@ -1,0 +1,10 @@
+# Pins the Rust version for everyone (you, CI, a collaborator), like pinning a
+# Python version. rustup reads this file when you run cargo in this folder and
+# uses (or installs) this exact toolchain.
+#
+# Why pin: new Rust releases add clippy lints, and CI treats warnings as errors,
+# so an unpinned CI could fail one day with no code change. Bump this on purpose
+# in its own PR.
+[toolchain]
+channel = "1.97.0"
+components = ["rustfmt", "clippy"]
