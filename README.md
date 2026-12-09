@@ -53,13 +53,22 @@ Things fxview has to handle:
 
 If the bot ever changes this format, its release notes will say so, and fxview will move to a new contract version when it's ready.
 
+## Build and run
+
+You need Rust installed (https://rustup.rs). The repo pins the exact Rust version in `rust-toolchain.toml`; rustup installs it automatically the first time you run `cargo` in this folder.
+
+```sh
+cargo run      # build and run; prints "fxview 0.1.0"
+cargo test     # run the tests
+```
+
 ## Development
 
-Every change gets its own branch and pull request, and must pass CI:
+Every change gets its own branch and pull request, and must pass CI (on Ubuntu and Windows):
 
 ```sh
 cargo fmt --check
-cargo clippy -- -D warnings
+cargo clippy --all-targets -- -D warnings
 cargo test
 ```
 

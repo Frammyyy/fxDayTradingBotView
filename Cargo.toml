@@ -1,0 +1,15 @@
+# Cargo.toml is Rust's project file: like pyproject.toml (metadata + dependencies)
+# and a CMakeLists.txt (how to build) in one.
+
+[package]
+name = "fxview"
+version = "0.1.0"
+# The "edition" picks a set of language rules, a bit like -std=c++20.
+edition = "2024"
+# The oldest Rust compiler this project promises to build with.
+rust-version = "1.97"
+description = "Viewer for fxDayTradingBot's trade log (paper trading, educational)."
+publish = false
+
+# No dependencies yet. Each one we add later gets explained in its own PR.
+[dependencies]

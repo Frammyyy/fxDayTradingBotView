@@ -1,0 +1,38 @@
+# Runs on every pull request and every push to main.
+# Same three checks you run locally: format, lint, test.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: fmt + clippy + test (${{ matrix.os }})
+    strategy:
+      # Report both OSes even if one fails.
+      fail-fast: false
+      matrix:
+        # Windows because that's where fxview will run; Linux as the baseline.
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # rustup is preinstalled on GitHub runners. Running any cargo command
+      # makes it install the version pinned in rust-toolchain.toml.
+      - name: Show toolchain (installs the pinned one)
+        run: rustup show
+
+      - name: Format
+        run: cargo fmt --all --check
+
+      - name: Lint
+        run: cargo clippy --all-targets --locked -- -D warnings
+
+      - name: Test
+        run: cargo test --all-targets --locked

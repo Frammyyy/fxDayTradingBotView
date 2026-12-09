@@ -1,0 +1,12 @@
+# Build output (like __pycache__/ or a CMake build/ folder).
+/target/
+
+# Secrets: never commit these.
+.env
+.env.*
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
